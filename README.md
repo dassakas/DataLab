@@ -89,7 +89,7 @@ Halaman ini menampilkan nama dan deskripsi singkat aplikasi serta informasi angg
 Aplikasi DataLab dapat diakses 
 melalui repository GitHub dan tautan deployment berikut:
 
-Repository GitHub:(https://github.com/jovianarisw/DataLab)
+Repository GitHub: (https://github.com/jovianarisw/DataLab)
 
 Aplikasi Web: [Masukkan tautan aplikasi setelah deployment]
 
