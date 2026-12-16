@@ -10,27 +10,27 @@ DataLab merupakan aplikasi berbasis Streamlit untuk melakukan analisis Machine L
 # Fitur dan Algoritma DataLab
 1. Upload data
 Pengguna dapat mengupload dataset dalam format CSV. Setelah data terupload akan muncul:
-a. Jumlah observasi dan variabel.
-b. Jumlah keseluruhan missing values.
-c. Preview 20 baris pertama dataset.
-d. Tipe data dan jumlah missing values setiap variabel.
+- Jumlah observasi dan variabel.
+- Jumlah keseluruhan missing values.
+- Preview 20 baris pertama dataset.
+- Tipe data dan jumlah missing values setiap variabel.
 2. Supervised Learning
 Fitur ini digunakan untuk memodelkan berdasarkan variabel target yang ditentukan. Pengguna dapat memilih jenis kasus, variabel target, variabel fitur, algoritma, serta parameter model. Selain itu, pengguna juga dapat mengatur parameter algoritma dan proporsi data training serta testing.
 Pada Supervised Laerning tersedia algoritma:
-a. Logistic Regression yang dapat digunakan untuk permasalahan klasifikasi.
-b. Random Forest dapat digunakan untuk permasalahan klasifikasi maupun regresi.
+- Logistic Regression yang dapat digunakan untuk permasalahan klasifikasi.
+- Random Forest dapat digunakan untuk permasalahan klasifikasi maupun regresi.
 3. Unsupervised Learning
 Fitur ini untuk mengelompokkan data berdasarkan kemiripan karakteristik tanpa memerlukan variabel target. Algoritmanya:
-a. K-Means yang dapat mengelompokkan data berdasarkan kedekatan terhadap pusat cluster.
-b. Gaussian Mixture Model (GMM) dapat melakukan clustering dengan pendekatan distribusi probabilitas Gaussian.
-c. DBSCAN yang dapat membentuk cluster berdasarkan kepadatan data dan dapat mengidentifikasi noise.
+- K-Means yang dapat mengelompokkan data berdasarkan kedekatan terhadap pusat cluster.
+- Gaussian Mixture Model (GMM) dapat melakukan clustering dengan pendekatan distribusi probabilitas Gaussian.
+- DBSCAN yang dapat membentuk cluster berdasarkan kepadatan data dan dapat mengidentifikasi noise.
 4. Result 
 Fitur ini digunakan untuk menampilkan hasil analisis yang telah dijalankan, berupa
-a. Metrik evaluasi model.
-b. Tabel hasil prediksi untuk Supervised Learning.
-c. Tabel hasil pengelompokan untuk Unsupervised Learning.
-d. Visualisasi hasil analisis.
-e. Fitur unduh hasil dalam format CSV.
+- Metrik evaluasi model.
+- Tabel hasil prediksi untuk Supervised Learning.
+- Tabel hasil pengelompokan untuk Unsupervised Learning.
+- Visualisasi hasil analisis.
+- Fitur unduh hasil dalam format CSV.
 
 # Syarat Penggunaan DataLab
 1. Memiliki Python, Library atau package yang tercantum pada file requirements.txt, dan browser untuk mengakses aplikasi sebelum dijalankan.
@@ -57,39 +57,39 @@ python -m streamlit run app.py
 1. Home
 Halaman ini menampilkan nama dan deskripsi singkat aplikasi serta informasi anggota kelompok. Pengguna dapat memilih menu yang tersedia melalui navigasi di bagian samping.
 2. Upload Data
-a. Pilih menu Upload Data.
-b. Klik tombol browse files.
-c. Pilih dataset berformat CSV yang ingin diupload dari perangkat.
-d. Pastikan dataset memenuhi kriteria dataset pada syarat penggunaan aplikasi.
-e. Setelah dataset berhasil diupload, aplikasi akan menampilkan informasi dataset, preview data, tipe variabel, dan jumlah missing values.
+- Pilih menu Upload Data.
+- Klik tombol browse files.
+- Pilih dataset berformat CSV yang ingin diupload dari perangkat.
+- Pastikan dataset memenuhi kriteria dataset pada syarat penggunaan aplikasi.
+- Setelah dataset berhasil diupload, aplikasi akan menampilkan informasi dataset, preview data, tipe variabel, dan jumlah missing values.
 3. Supervised Learning
-a. Pilih menu Supervised.
-b. Tentukan jenis kasus klasifikasi atau regresi.
-c. Pilih variabel target yang ingin diprediksi.
-d. Pilih variabel fitur yang akan digunakan.
-e. Pilih algoritma yang tersedia.
-f. Atur parameter algoritma sesuai kebutuhan.
-g. Tentukan proporsi data testing.
-h. Klik tombol Jalankan Analisis untuk memulai pemodelan.
-i. Setelah proses selesai, hasil analisis dapat dilihat pada menu Results.
+- Pilih menu Supervised.
+- Tentukan jenis kasus klasifikasi atau regresi.
+- Pilih variabel target yang ingin diprediksi.
+- Pilih variabel fitur yang akan digunakan.
+- Pilih algoritma yang tersedia.
+- Atur parameter algoritma sesuai kebutuhan.
+- Tentukan proporsi data testing.
+- Klik tombol Jalankan Analisis untuk memulai pemodelan.
+- Setelah proses selesai, hasil analisis dapat dilihat pada menu Results.
 4. Unsupervised Learning
-a. Pilih menu Unsupervised.
-b. Pilih variabel yang ingin digunakan dalam proses clustering.
-c. Tentukan algoritma clustering yang ingin digunakan.
-d. Atur jumlah cluster yang ingin digunakan.
-e. Klik tombol Jalankan Clustering.
-f. Setelah proses selesai, hasil pengelompokan dapat dilihat pada menu Results.
+- Pilih menu Unsupervised.
+- Pilih variabel yang ingin digunakan dalam proses clustering.
+- Tentukan algoritma clustering yang ingin digunakan.
+- Atur jumlah cluster yang ingin digunakan.
+- Klik tombol Jalankan Clustering.
+- Setelah proses selesai, hasil pengelompokan dapat dilihat pada menu Results.
 5. Result
-a. Pilih menu Results untuk melihat hasil analisis.
-b. Pada hasil Supervised Learning, pengguna dapat melihat metrik evaluasi, tabel hasil prediksi, dan visualisasi.
-c. Pada hasil Unsupervised Learning, pengguna dapat melihat metrik evaluasi, tabel hasil clustering, dan visualisasi cluster.
-d. Klik tombol unduh yang tersedia untuk menyimpan hasil analisis dalam format CSV.
+- Pilih menu Results untuk melihat hasil analisis.
+- Pada hasil Supervised Learning, pengguna dapat melihat metrik evaluasi, tabel hasil prediksi, dan visualisasi.
+- Pada hasil Unsupervised Learning, pengguna dapat melihat metrik evaluasi, tabel hasil clustering, dan visualisasi cluster.
+- Klik tombol unduh yang tersedia untuk menyimpan hasil analisis dalam format CSV.
 
 # Akses DataLab
 Aplikasi DataLab dapat diakses 
 melalui repository GitHub dan tautan deployment berikut:
 
-Repository GitHub: [Masukkan tautan repository GitHub]
+Repository GitHub: (https://github.com/jovianarisw/DataLab)
 
 Aplikasi Web: [Masukkan tautan aplikasi setelah deployment]
 
