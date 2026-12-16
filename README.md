@@ -1,5 +1,5 @@
 # DataLab Mini
-DataLab merupakan aplikasi berbasis Streamlit untuk melakukan analisis Machine Learning, khususnya Supervised Learning dan Unsupervised Learning. Metode yang tersedia pada Supervised Learning adalah Logistic Regression, Linear Regression, dan Random Forest, sedangkan untuk metode clustering yang tersedia pada Unsupervised Learning adalah K-Means, Gaussian Mixture Model (GMM), dan DBSCAN.
+DataLab merupakan aplikasi berbasis Streamlit untuk melakukan analisis Machine Learning, khususnya Supervised Learning dan Unsupervised Learning. Metode yang tersedia pada Supervised Learning adalah Logistic Regression dan Random Forest, sedangkan untuk metode clustering yang tersedia pada Unsupervised Learning adalah K-Means, Gaussian Mixture Model (GMM), dan DBSCAN.
 
 # Tujuan DataLab
 1. Memudahkan pengguna dalam menerapkan metode Supervised Learning dan Unsupervised Learning.
@@ -98,7 +98,7 @@ Aplikasi Web: [Masukkan tautan aplikasi setelah deployment]
 1. Faya Syifa Nuraini (24031030010) - Tugas
 2. Santang Sayidina Iqbar (24031030012) - Home, Upload Data, Preprocessing, Penyusunan Kode
 3. Rizky Indra Setiawan (24031030013) - Tugas
-4. Jovita Ananda Nariswari (24031030020) - README, Repository GitHub
+4. Jovita Ananda Nariswari (24031030020) - README, Repository GitHub, Penyusunan Kode
 5. Yuyun Andini Susilowati (24031030022) - Tugas
 
 # Sumber dan Referensi
