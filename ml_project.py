@@ -167,28 +167,3 @@ def plot_clusters(X, labels):
     ax.legend(*sc.legend_elements(), title="Cluster")
     ax.set(xlabel="PC1" if two else "Fitur", ylabel="PC2" if two else "")
     return fig
-
-
-# D. CONTOH PEMAKAIAN
-if __name__ == "__main__":
-    load_iris(as_frame=True).frame.to_csv("iris.csv", index=False)
-    df = load_data("iris.csv")  # ganti dengan datasetmu
-    data_info(df)
-    features = [c for c in df.columns if c != "target"]
-
-    for algo, p in [("linear", {"C": 1.0}), ("random_forest", {"n_estimators": 100})]:
-        _, metrics, result = run_supervised(df, "target", features, "classification", algo, 0.2, **p)
-        print("\n", algo, {k: round(v, 3) for k, v in metrics.items()})
-        result.to_csv(f"prediksi_{algo}.csv", index=False)
-        plot_supervised(result, "classification").savefig(f"supervised_{algo}.png")
-
-    # contoh regresi
-    _, metrics, _ = run_supervised(df, features[3], features[:3], "regression", "linear")
-    print("\nregresi", {k: round(float(v), 3) for k, v in metrics.items()})
-
-    for algo, p in [("kmeans", {"n_clusters": 3}), ("gmm", {"n_components": 3}),
-                    ("dbscan", {"eps": 0.8, "min_samples": 5})]:
-        metrics, result, X = run_clustering(df, features, algo, **p)
-        print("\n", algo, {k: round(float(v), 3) for k, v in metrics.items()})
-        result.to_csv(f"cluster_{algo}.csv", index=False)
-        plot_clusters(X, result["cluster"]).savefig(f"cluster_{algo}.png")
