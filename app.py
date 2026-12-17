@@ -6,7 +6,15 @@ import streamlit as st
 import ml_project as ml
 
 APP_NAME = "DataLab: Supervised & Unsupervised Learning"
-MEMBERS = [("Faya Syifa Nuraini", "24031030010", "Tugas"), ("Santang Sayidina Iqbar", "24031030012", "Home, Upload Data, Preprocessing, Penyusunan Kode"), ("Rizky Indra Setiawan", "24031030013", "Tugas"), ("Jovita Ananda Nariswari", "24031030020", "README, Repository GitHub, Penyusunan Kode"), ("Yuyun Andini Susilowati", "24031030022", "Tugas")]
+MAX_FEATURES = 30
+MAX_ROWS_TEXT = f"{ml.MAX_ROWS:,}".replace(",", ".")
+MEMBERS = [
+    ("Faya Syifa Nuraini", "24031030010", "Tugas"),
+    ("Santang Sayidina Iqbar", "24031030012", "Home, Upload Data, Preprocessing, Penyusunan Kode"),
+    ("Rizky Indra Setiawan", "24031030013", "Tugas"),
+    ("Jovita Ananda Nariswari", "24031030020", "README, Repository GitHub, Penyusunan Kode"),
+    ("Yuyun Andini Susilowati", "24031030022", "Tugas"),
+]
 
 st.set_page_config(page_title=APP_NAME, layout="wide")
 state = st.session_state
@@ -39,16 +47,16 @@ if page == "Home":
 
 elif page == "Upload Data":
     st.header("Upload data")
-    file = st.file_uploader("File CSV (maks. 5 MB, 5.000 baris)", type="csv")
+    file = st.file_uploader(f"File CSV (maks. {ml.MAX_MB} MB, {MAX_ROWS_TEXT} baris)", type="csv")
     if file and file.file_id != state.get("file_id"):
         try:
             if file.size > ml.MAX_MB * 1024 * 1024:
-                raise ValueError("Ukuran file maksimal 5 MB.")
+                raise ValueError(f"Ukuran file maksimal {ml.MAX_MB} MB.")
             df = pd.read_csv(file)
             if len(df) > ml.MAX_ROWS or df.empty:
-                raise ValueError("Jumlah baris harus 1 sampai 5.000.")
-            if df.shape[1] > 30:
-                raise ValueError("Jumlah variabel maksimal 30.")
+                raise ValueError(f"Jumlah baris harus 1 sampai {MAX_ROWS_TEXT}.")
+            if df.shape[1] < 2:
+                raise ValueError("Hanya 1 kolom yang terbaca. Pastikan pemisah kolom CSV adalah koma.")
             for c in df.select_dtypes(include="bool"):
                 df[c] = df[c].astype(str)
             for key in ("sup", "clu"):
@@ -56,6 +64,8 @@ elif page == "Upload Data":
             state.df, state.file_id = df, file.file_id
         except Exception as e:
             st.error(f"File tidak bisa dipakai: {e}")
+            if "df" in state:
+                st.caption("Dataset sebelumnya masih dipakai.")
     if "df" in state:
         df = state.df
         a, b, c = st.columns(3)
@@ -71,9 +81,14 @@ elif page == "Supervised":
     task_label = st.selectbox("Jenis kasus", ["Klasifikasi", "Regresi"])
     task = "classification" if task_label == "Klasifikasi" else "regression"
     target = st.selectbox("Target", df.columns)
-    features = st.multiselect("Fitur (maks. 30)", [c for c in df.columns if c != target], max_selections=30)
-    linear = "Logistic Regression" if task == "classification" else "Ridge Regression"
-    name = st.selectbox("Algoritma", [linear, "Random Forest"])
+    features = st.multiselect(f"Fitur (maks. {MAX_FEATURES})", [c for c in df.columns if c != target],
+                              max_selections=MAX_FEATURES)
+    if task == "classification":
+        options = ["Logistic Regression", "Random Forest"]
+    else:
+        options = ["Random Forest"]
+        st.caption("Untuk regresi, algoritma yang tersedia hanya Random Forest.")
+    name = st.selectbox("Algoritma", options)
     params = {}
     if name == "Random Forest":
         algo = "random_forest"
@@ -81,25 +96,27 @@ elif page == "Supervised":
         params["max_depth"] = st.slider("Kedalaman maksimum", 1, 30, 10)
     else:
         algo = "linear"
-        if task == "classification":
-            params["C"] = st.number_input("C (kebalikan regularisasi)", 0.01, 100.0, 1.0)
+        params["C"] = st.number_input("C (kebalikan regularisasi)", 0.01, 100.0, 1.0)
     test = st.slider("Proporsi testing (%)", 10, 50, 20, 5)
     st.caption(f"Training {100 - test}%, testing {test}%")
     if st.button("Jalankan analisis", type="primary"):
-        state.pop("sup", None)
-        try:
-            _, metrics, result = ml.run_supervised(df, target, features, task, algo, test / 100, **params)
-            state.sup = (f"{name}, target {target}", task, metrics, result)
-            st.success("Selesai. Lihat menu Results.")
-            show_metrics(metrics)
-        except Exception as e:
-            st.error(f"Analisis gagal: {e}")
+        if not features:
+            st.warning("Pilih minimal satu fitur.")
+        else:
+            state.pop("sup", None)
+            try:
+                _, metrics, result = ml.run_supervised(df, target, features, task, algo, test / 100, **params)
+                state.sup = (f"{name}, target {target}", task, metrics, result)
+                st.success("Selesai. Lihat menu Results.")
+                show_metrics(metrics)
+            except Exception as e:
+                st.error(f"Analisis gagal: {e}")
 
 elif page == "Unsupervised":
     st.header("Unsupervised learning")
     df = need_data()
-    features = st.multiselect("Fitur clustering (maks. 30)", df.columns, max_selections=30)
-    name = st.selectbox("Algoritma", ["K-Means", "Gaussian Mixture (Advanced)", "DBSCAN"])
+    features = st.multiselect(f"Fitur clustering (maks. {MAX_FEATURES})", df.columns, max_selections=MAX_FEATURES)
+    name = st.selectbox("Algoritma", ["K-Means", "Gaussian Mixture Model (GMM)", "DBSCAN"])
     if name == "K-Means":
         algo, params = "kmeans", {"n_clusters": st.slider("Jumlah cluster", 2, 10, 3)}
     elif name == "DBSCAN":
@@ -111,14 +128,17 @@ elif page == "Unsupervised":
         params = {"n_components": st.slider("Jumlah komponen", 2, 10, 3),
                   "covariance_type": st.selectbox("Tipe kovarians", ["full", "tied", "diag", "spherical"])}
     if st.button("Jalankan clustering", type="primary"):
-        state.pop("clu", None)
-        try:
-            metrics, result, X = ml.run_clustering(df, features, algo, **params)
-            state.clu = (name, metrics, result, X)
-            st.success("Selesai. Lihat menu Results.")
-            show_metrics(metrics)
-        except Exception as e:
-            st.error(f"Clustering gagal: {e}")
+        if not features:
+            st.warning("Pilih minimal satu fitur.")
+        else:
+            state.pop("clu", None)
+            try:
+                metrics, result, X = ml.run_clustering(df, features, algo, **params)
+                state.clu = (name, metrics, result, X)
+                st.success("Selesai. Lihat menu Results.")
+                show_metrics(metrics)
+            except Exception as e:
+                st.error(f"Clustering gagal: {e}")
 
 else:
     st.header("Results")
