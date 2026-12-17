@@ -44,7 +44,6 @@ Fitur ini digunakan untuk menampilkan hasil analisis yang telah dijalankan, beru
 2. ml_project.py yang berisi fungsi pemrosesan data, pemodelan Machine Learning, evaluasi, dan visualisasi.
 3. requirements.txt yang berisi daftar library yang diperlukan untuk menjalankan aplikasi.
 4. README.md yang berisi deskripsi aplikasi dan petunjuk penggunaan.
-5. iris.csv yang merupakan contoh dataset yang dapat digunakan untuk mencoba aplikasi.
 
 # Instalasi dan Cara Menjalankan DataLab
 1. Unduh atau clone repository DataLab dari Github.
