@@ -3,8 +3,8 @@ DataLab merupakan aplikasi berbasis Streamlit untuk melakukan analisis Machine L
 
 # Tujuan DataLab
 1. Memudahkan pengguna dalam menerapkan metode Supervised Learning dan Unsupervised Learning.
-2. Memudahkan analisis dengan algoritma dan paramtere yang sesuai.
-3. Menampilkan hasil analissi dalam bentuk yang mudah dipahami berupa tabel, metrik, dan visualisasi.
+2. Memudahkan analisis dengan algoritma dan parameter yang sesuai.
+3. Menampilkan hasil analisis dalam bentuk yang mudah dipahami berupa tabel, metrik, dan visualisasi.
 4. Memungkinkan pengguna menggunakan dataset yang berbeda tanpa harus mengubah kode program atau melakukan pemrograman ulang.
 
 # Fitur dan Algoritma DataLab
@@ -14,16 +14,19 @@ Pengguna dapat mengupload dataset dalam format CSV. Setelah data terupload akan 
 - Jumlah keseluruhan missing values.
 - Preview 20 baris pertama dataset.
 - Tipe data dan jumlah missing values setiap variabel.
+
 2. Supervised Learning
 Fitur ini digunakan untuk memodelkan berdasarkan variabel target yang ditentukan. Pengguna dapat memilih jenis kasus, variabel target, variabel fitur, algoritma, serta parameter model. Selain itu, pengguna juga dapat mengatur parameter algoritma dan proporsi data training serta testing.
 Pada Supervised Laerning tersedia algoritma:
 - Logistic Regression yang dapat digunakan untuk permasalahan klasifikasi.
 - Random Forest dapat digunakan untuk permasalahan klasifikasi maupun regresi.
+
 3. Unsupervised Learning
 Fitur ini untuk mengelompokkan data berdasarkan kemiripan karakteristik tanpa memerlukan variabel target. Algoritmanya:
 - K-Means yang dapat mengelompokkan data berdasarkan kedekatan terhadap pusat cluster.
 - Gaussian Mixture Model (GMM) dapat melakukan clustering dengan pendekatan distribusi probabilitas Gaussian.
 - DBSCAN yang dapat membentuk cluster berdasarkan kepadatan data dan dapat mengidentifikasi noise.
+  
 4. Result 
 Fitur ini digunakan untuk menampilkan hasil analisis yang telah dijalankan, berupa
 - Metrik evaluasi model.
@@ -34,7 +37,7 @@ Fitur ini digunakan untuk menampilkan hasil analisis yang telah dijalankan, beru
 
 # Syarat Penggunaan DataLab
 1. Memiliki Python, Library atau package yang tercantum pada file requirements.txt, dan browser untuk mengakses aplikasi sebelum dijalankan.
-2. Dataset yang digunakan berformat CSV dengan ukuran maksimal 5 MB, memiliki jumlah baris antara 1 sampai 5.000 bariis, dan memiliki maksimal 30 variabel fitur yang dipilih dalam satu analisis.
+2. Dataset yang digunakan berformat CSV dengan ukuran maksimal 5 MB, memiliki jumlah baris antara 1 sampai 5.000 baris, dan memiliki maksimal 30 variabel fitur yang dipilih dalam satu analisis.
 
 # Struktur Folder Proyek DataLab
 1. app.py sebagai file utama yang menjalankan aplikasi Streamlit dan mengatur tampilan serta interaksi pengguna.
