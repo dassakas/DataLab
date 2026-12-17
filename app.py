@@ -47,7 +47,7 @@ if page == "Home":
 
 elif page == "Upload Data":
     st.header("Upload data")
-    file = st.file_uploader(f"File CSV (maks. {ml.MAX_MB} MB, {MAX_ROWS_TEXT} baris)", type="csv")
+    file = st.file_uploader(f"File CSV (maks. {ml.MAX_MB} MB, {MAX_ROWS_TEXT} baris)", type="csv", max_upload_size=ml.MAX_MB)
     if file and file.file_id != state.get("file_id"):
         try:
             if file.size > ml.MAX_MB * 1024 * 1024:
